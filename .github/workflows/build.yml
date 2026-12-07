@@ -30,9 +30,8 @@ jobs:
         unset ANDROID_SDK_ROOT
         export ANDROID_HOME=/usr/local/lib/android/sdk
         
-        mkdir -p $ANDROID_HOME/licenses
-        echo -e "\n24333f8543b96516f5894193d5f144d0ebab95f8" > $ANDROID_HOME/licenses/android-sdk-license
-        echo -e "\n84831b9409646a918e30573bab4c9c91346d8abd" > $ANDROID_HOME/licenses/android-sdk-preview-license
+        # Автоматическое принятие всех лицензий Android SDK
+        yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
         
         gradle assembleDebug
 
