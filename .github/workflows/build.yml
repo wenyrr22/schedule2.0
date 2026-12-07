@@ -25,7 +25,7 @@ jobs:
         unzip -q gradle-8.0-bin.zip
         echo "$PWD/gradle-8.0/bin" >> $GITHUB_PATH
 
- - name: Accept Android SDK licenses & Build
+    - name: Accept Android SDK licenses & Build
       run: |
         unset ANDROID_SDK_ROOT
         export ANDROID_HOME=/usr/local/lib/android/sdk
